@@ -8,7 +8,7 @@ class Plant:
         self._rate = 0.0
         self._days = 0
         self.set_height(height)
-        self.set_rate(height)
+        self.set_rate(rate)
         self.set_age(days)
 
     def show(self) -> None:
@@ -58,10 +58,16 @@ def ft_garden_security() -> None:
     rose.show()
     print()
 
-    if rose.set_height(25):
+    if rose.set_height(25.0):
         print(f"Height updated: {rose.get_height()}cm")
     if rose.set_age(30):
-        print(f"Age updated: {rose.get_age()}cm")
+        print(f"Age updated: {rose.get_age()} days")
+    print()
+
+    if not rose.set_height(-5):
+        print("Height update rejected")
+    if not rose.set_age(-3):
+        print("Age update rejected")
     print()
 
     print("Current state: ", end="")

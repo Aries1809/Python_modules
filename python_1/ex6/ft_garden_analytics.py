@@ -215,6 +215,7 @@ def ft_garden_analytics() -> None:
 
     print("=== Anonymous")
     unknown = Plant.anonym()
+    unknown.show()
     display_stats(unknown)
 
 

@@ -114,8 +114,9 @@ def ft_plant_types() -> None:
 
     print("")
     print("=== Tree")
-    oak = Tree("Oak", 200, 0.2, 365, 5.0)
+    oak = Tree("Oak", 200.0, 0.2, 365, 5.0)
     oak.show()
+    print("[asking the oak to produce shade]")
     oak.produce_shade()
 
     print("")
