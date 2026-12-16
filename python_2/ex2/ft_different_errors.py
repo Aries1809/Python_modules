@@ -2,15 +2,13 @@
 
 def garden_operations(operation_number: int) -> None:
     if operation_number == 0:
-        i: int = int("abc")
+        int("abc")
     elif operation_number == 1:
-        z: float = 5 / 0
+        5 / 0
     elif operation_number == 2:
         open('/non/existent/file', 'r')
     elif operation_number == 3:
-        s: str = "abc"
-        n: int = 123
-        p: int = s + n
+        "abc" + 123
     return None
 
 
@@ -20,7 +18,12 @@ def test_error_types() -> None:
         print(f"Testing operation {i}...")
         try:
             garden_operations(i)
-        except (ValueError, ZeroDivisionError, FileNotFoundError, TypeError) as e:
+        except (
+            ValueError,
+            ZeroDivisionError,
+            FileNotFoundError,
+            TypeError,
+        ) as e:
             print(f"Caught an error: {e}")
         else:
             print("Operation completed successfully")
