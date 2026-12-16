@@ -18,6 +18,21 @@ def test_error_types() -> None:
         print(f"Testing operation {i}...")
         try:
             garden_operations(i)
+        except ValueError as e:
+            print(f"Caught ValueError: {e}")
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+        else:
+            print("Operation completed successfully")
+    print("")
+    print("Catching multiple errors with one try...")
+    for i in range(0, 4):
+        try:
+            garden_operations(i)
         except (
             ValueError,
             ZeroDivisionError,
@@ -25,11 +40,8 @@ def test_error_types() -> None:
             TypeError,
         ) as e:
             print(f"Caught an error: {e}")
-        else:
-            print("Operation completed successfully")
     print("")
     print("All error types tested successfully!")
-
 
 if __name__ == "__main__":
     test_error_types()
